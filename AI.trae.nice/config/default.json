@@ -1,0 +1,10 @@
+{
+  "defaultDuration": 15,
+  "defaultFormat": "vertical",
+  "autoSubtitle": true,
+  "autoTransition": true,
+  "autoColor": true,
+  "videoQuality": "high",
+  "audioBitrate": "192k",
+  "videoCodec": "libx264"
+}

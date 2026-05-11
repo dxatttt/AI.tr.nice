@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI视频生成工具</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>AI视频生成工具</h1>
+      <p class="subtitle">全自动文案/图片/音频→短视频批量渲染生成</p>
+    </header>
+
+    <div class="main-content">
+      <div class="left-panel">
+        <div class="section">
+          <h2>📁 素材导入</h2>
+          <div class="input-group">
+            <label>图片素材</label>
+            <button id="select-images" class="btn btn-primary">选择图片</button>
+            <div id="images-preview" class="preview-area"></div>
+          </div>
+          
+          <div class="input-group">
+            <label>音频素材</label>
+            <button id="select-audios" class="btn btn-primary">选择音频/BGM</button>
+            <div id="audios-preview" class="preview-area"></div>
+          </div>
+
+          <div class="input-group">
+            <label>文案内容</label>
+            <textarea id="text-content" placeholder="输入视频文案，每行一个视频..." rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>⚙️ 输出设置</h2>
+          <div class="input-group">
+            <label>输出格式</label>
+            <div class="radio-group">
+              <label><input type="radio" name="format" value="vertical" checked> 竖屏 (抖音/快手)</label>
+              <label><input type="radio" name="format" value="horizontal"> 横屏 (YouTube/B站)</label>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>输出目录</label>
+            <button id="select-output" class="btn btn-secondary">选择目录</button>
+            <span id="output-path" class="path-display"></span>
+          </div>
+
+          <div class="input-group">
+            <label>视频时长 (秒)</label>
+            <input type="number" id="duration" value="15" min="3" max="120">
+          </div>
+
+          <div class="input-group">
+            <label>自动配字幕</label>
+            <input type="checkbox" id="add-subtitle" checked>
+          </div>
+
+          <div class="input-group">
+            <label>自动转场效果</label>
+            <input type="checkbox" id="add-transition" checked>
+          </div>
+
+          <div class="input-group">
+            <label>自动调色</label>
+            <input type="checkbox" id="auto-color" checked>
+          </div>
+        </div>
+
+        <button id="start-render" class="btn btn-success btn-large">🚀 开始批量生成</button>
+      </div>
+
+      <div class="right-panel">
+        <h2>📊 生成进度</h2>
+        <div id="progress-container" class="progress-container">
+          <div id="progress-bar" class="progress-bar"></div>
+          <div id="progress-text" class="progress-text">等待开始...</div>
+        </div>
+        
+        <div id="log-container" class="log-container">
+          <h3>日志输出</h3>
+          <div id="log-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/app.js"></script>
+</body>
+</html>
